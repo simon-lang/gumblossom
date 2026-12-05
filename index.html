@@ -1,53 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gumblossom</title>
-  <meta name="description" content="Gumblossom — tagline goes here.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <title>Gum Blossom Gifting — Australian goodness, thoughtfully gathered</title>
+  <meta name="description" content="Brisbane-based gift boxes and baskets filled with quality Australian products, presented beautifully with less plastic. Christmas boxes available from 14 December.">
+  <meta name="theme-color" content="#fdf9f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gum Blossom Gifting">
+  <meta property="og:description" content="Australian goodness, thoughtfully gathered. Christmas gift boxes available from 14 December.">
+  <meta property="og:image" content="https://simon-lang.github.io/gumblossom/assets/og.jpg">
+  <meta property="og:url" content="https://simon-lang.github.io/gumblossom/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23c6302b'/><circle cx='16' cy='16' r='5' fill='%23e9b949'/></svg>">
+  <link rel="preload" as="image" href="assets/logo-720.webp" imagesrcset="assets/logo-720.webp 720w, assets/logo-1200.webp 1200w" imagesizes="(min-width: 768px) 576px, 90vw">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,100;1,9..144,400,100&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Figtree", system-ui, sans-serif;
+
+      /* Palette, expanded from the logo */
+      --color-cream: #fdf9f1;    /* logo paper */
+      --color-blossom: #c6302b;  /* flower red, the hero colour */
+      --color-bud: #f4cfc4;      /* pink of the unopened buds */
+      --color-wattle: #e9b949;   /* stamen gold, small fun accents */
+      --color-sage: #e3e8d2;     /* pale eucalyptus, cool counterweight */
+      --color-olive: #4f5c26;    /* wordmark green */
+      --color-gumnut: #8a6f55;   /* gum nut brown */
+      --color-ink: #2b2f17;      /* deep leaf, body text + footer */
+    }
+    @layer base {
+      h1, h2, h3, .display { font-family: var(--font-display); font-variation-settings: "SOFT" 100; }
+      :focus-visible { outline: 3px solid var(--color-wattle); outline-offset: 3px; }
+    }
+    @keyframes swing {
+      0%   { transform: rotate(-14deg); }
+      45%  { transform: rotate(5deg); }
+      75%  { transform: rotate(-4deg); }
+      100% { transform: rotate(-2deg); }
+    }
+    .tag { transform: rotate(-2deg); transform-origin: 50% -28px; animation: swing 1.6s cubic-bezier(.3,.7,.4,1) .3s both; }
+    @media (prefers-reduced-motion: reduce) { .tag { animation: none; } }
+  </style>
 </head>
-<body class="bg-white text-neutral-900 antialiased">
-  <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-    <a href="./" class="text-lg font-semibold tracking-tight">Gumblossom</a>
-    <a href="#contact" class="text-sm font-medium hover:underline">Contact</a>
-  </header>
-
+<body class="bg-cream font-sans text-ink antialiased text-[1.0625rem] leading-relaxed">
   <main>
-    <section class="mx-auto max-w-5xl px-6 py-24 sm:py-32">
-      <h1 class="max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Headline goes here.</h1>
-      <p class="mt-6 max-w-xl text-lg text-neutral-600">One or two sentences about what the business does and who it's for.</p>
-      <a href="#contact" class="mt-10 inline-block rounded-full bg-neutral-900 px-6 py-3 text-sm font-medium text-white hover:bg-neutral-700">Get in touch</a>
-    </section>
+    <!-- Hero: the logo, plus a swinging gift tag for the Christmas date -->
+    <section class="mx-auto max-w-3xl px-6 pt-8 pb-24 text-center sm:pt-14">
+      <h1>
+        <img
+          src="assets/logo-720.webp"
+          srcset="assets/logo-720.webp 720w, assets/logo-1200.webp 1200w"
+          sizes="(min-width: 768px) 576px, 90vw"
+          width="1200" height="800"
+          alt="Gum Blossom Gifting. Australian goodness, thoughtfully gathered."
+          class="mx-auto h-auto w-full max-w-xl"
+          fetchpriority="high">
+      </h1>
 
-    <section class="border-t border-neutral-200">
-      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:grid-cols-3">
-        <div>
-          <h2 class="font-semibold">Feature one</h2>
-          <p class="mt-2 text-neutral-600">Short supporting copy.</p>
-        </div>
-        <div>
-          <h2 class="font-semibold">Feature two</h2>
-          <p class="mt-2 text-neutral-600">Short supporting copy.</p>
-        </div>
-        <div>
-          <h2 class="font-semibold">Feature three</h2>
-          <p class="mt-2 text-neutral-600">Short supporting copy.</p>
+      <div class="relative mx-auto mt-16 w-fit">
+        <!-- string -->
+        <svg class="absolute -top-12 left-1/2 -ml-px h-12 w-8 -translate-x-1/2 text-wattle" viewBox="0 0 32 48" fill="none" aria-hidden="true">
+          <path d="M16 0 C 6 14, 26 26, 16 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="tag relative rounded-xl bg-blossom px-10 pt-9 pb-7 text-cream shadow-[0_10px_24px_-12px_rgb(120_25_20/0.55)]"
+             style="clip-path: polygon(14% 0, 86% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);">
+          <span class="absolute top-3 left-1/2 size-3.5 -translate-x-1/2 rounded-full bg-cream ring-2 ring-wattle" aria-hidden="true"></span>
+          <p class="display text-lg italic text-bud">Christmas gift boxes</p>
+          <p class="display mt-1 text-4xl font-semibold sm:text-5xl">From 14 December</p>
+          <p class="mt-2 text-sm text-bud">Just in time for Christmas gifting</p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="border-t border-neutral-200">
-      <div class="mx-auto max-w-5xl px-6 py-20">
-        <h2 class="text-2xl font-semibold tracking-tight">Contact</h2>
-        <p class="mt-2 text-neutral-600"><a href="mailto:hello@example.com" class="underline">hello@example.com</a></p>
+    <!-- Belief -->
+    <section class="bg-blossom text-cream">
+      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:py-28 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-16">
+        <h2 class="text-4xl leading-[1.1] font-medium sm:text-5xl">
+          The best gifts are filled with things people will genuinely enjoy and use.
+        </h2>
+        <p class="max-w-md text-bud">
+          We thoughtfully select quality Australian products, from delicious treats to everyday comforts, and bring them together in beautifully presented gift boxes and baskets.
+        </p>
       </div>
+    </section>
+
+    <!-- What matters -->
+    <section class="bg-sage">
+      <div class="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:grid-cols-3 sm:gap-10">
+        <div>
+          <h3 class="text-2xl font-medium text-olive">Made in Australia</h3>
+          <p class="mt-3 max-w-xs">Every box is filled with quality Australian products, chosen with care.</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-medium text-olive">Backing local makers</h3>
+          <p class="mt-3 max-w-xs">Each gift supports Australian businesses, big and small.</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-medium text-olive">Less plastic</h3>
+          <p class="mt-3 max-w-xs">We cut unnecessary plastic packaging, so giving feels a little more meaningful.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brisbane -->
+    <section class="mx-auto max-w-2xl px-6 py-24 text-center">
+      <p class="text-gumnut">
+        Based in Brisbane, we're a small business with a love for all things Australian and the simple joy of giving.
+      </p>
+      <p class="display mt-8 text-3xl leading-snug italic text-olive sm:text-4xl">
+        More goodness. Less waste. Thoughtful gifting for every occasion.
+      </p>
     </section>
   </main>
 
-  <footer class="mx-auto max-w-5xl px-6 py-10 text-sm text-neutral-500">
-    &copy; <span id="y">2026</span> Gumblossom
+  <footer class="bg-ink text-sage">
+    <div class="mx-auto flex max-w-5xl flex-col gap-1 px-6 py-8 text-sm sm:flex-row sm:justify-between">
+      <span>&copy; 2026 Gum Blossom Gifting</span>
+      <span>Brisbane, Queensland</span>
+    </div>
   </footer>
 </body>
 </html>
