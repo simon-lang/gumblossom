@@ -1,0 +1,9 @@
+{
+  "name": "gumblossom",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm dlx serve . -l 3000"
+  },
+  "packageManager": "pnpm@10.6.2"
+}
