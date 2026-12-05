@@ -45,9 +45,16 @@
     }
     .tag { transform: rotate(-2deg); transform-origin: 50% -28px; animation: swing 1.6s cubic-bezier(.3,.7,.4,1) .3s both; }
     @media (prefers-reduced-motion: reduce) { .tag { animation: none; } }
+    /* Fade the logo's paper edges into the page so no box shows */
+    .logo {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+      mask-composite: intersect;
+    }
   </style>
 </head>
-<body class="bg-cream font-sans text-ink antialiased text-[1.0625rem] leading-relaxed">
+<body class="overflow-x-clip bg-cream font-sans text-ink antialiased text-[1.0625rem] leading-relaxed">
   <main>
     <!-- Hero: the logo, plus a swinging gift tag for the Christmas date -->
     <section class="mx-auto max-w-3xl px-6 pt-8 pb-24 text-center sm:pt-14">
@@ -58,21 +65,21 @@
           sizes="(min-width: 768px) 576px, 90vw"
           width="1200" height="800"
           alt="Gum Blossom Gifting. Australian goodness, thoughtfully gathered."
-          class="mx-auto h-auto w-full max-w-xl"
+          class="logo mx-auto h-auto w-full max-w-xl"
           fetchpriority="high">
       </h1>
 
       <div class="relative mx-auto mt-16 w-fit">
         <!-- string -->
-        <svg class="absolute -top-12 left-1/2 -ml-px h-12 w-8 -translate-x-1/2 text-wattle" viewBox="0 0 32 48" fill="none" aria-hidden="true">
-          <path d="M16 0 C 6 14, 26 26, 16 48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <svg class="absolute -top-12 left-1/2 z-10 h-[4.6rem] w-8 -translate-x-1/2 text-wattle" viewBox="0 0 32 74" fill="none" aria-hidden="true">
+          <path d="M16 0 C 6 16, 26 34, 16 62" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
-        <div class="tag relative rounded-xl bg-blossom px-10 pt-9 pb-7 text-cream shadow-[0_10px_24px_-12px_rgb(120_25_20/0.55)]"
+        <div class="tag relative rounded-xl bg-blossom px-7 pt-9 pb-7 sm:px-10 text-cream shadow-[0_10px_24px_-12px_rgb(120_25_20/0.55)]"
              style="clip-path: polygon(14% 0, 86% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);">
           <span class="absolute top-3 left-1/2 size-3.5 -translate-x-1/2 rounded-full bg-cream ring-2 ring-wattle" aria-hidden="true"></span>
           <p class="display text-lg italic text-bud">Christmas gift boxes</p>
-          <p class="display mt-1 text-4xl font-semibold sm:text-5xl">From 14 December</p>
-          <p class="mt-2 text-sm text-bud">Just in time for Christmas gifting</p>
+          <p class="display mt-1 text-[2rem] leading-tight font-semibold whitespace-nowrap sm:text-5xl">From 14 December</p>
+          <p class="mt-2 text-sm text-cream/90">Just in time for Christmas gifting</p>
         </div>
       </div>
     </section>
@@ -83,7 +90,7 @@
         <h2 class="text-4xl leading-[1.1] font-medium sm:text-5xl">
           The best gifts are filled with things people will genuinely enjoy and use.
         </h2>
-        <p class="max-w-md text-bud">
+        <p class="max-w-md text-cream/90">
           We thoughtfully select quality Australian products, from delicious treats to everyday comforts, and bring them together in beautifully presented gift boxes and baskets.
         </p>
       </div>
